@@ -18,7 +18,7 @@ PY
 )
 version="${pinned[0]}"
 mkdir -p "$output"
-base="https://github.com/psewdon1m-exocortex/updater/releases/download/updater-v${version}"
+base="https://github.com/psewdon1m-exocortex/servitor/releases/download/updater-v${version}"
 curl -fLSs --proto '=https' --proto-redir '=https' --retry 3 --retry-all-errors \
   --connect-timeout 10 --max-time 180 --max-filesize 1048576 \
   "$base/bootstrap.sh" -o "$output/updater-bootstrap.sh"
