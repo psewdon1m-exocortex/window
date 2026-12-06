@@ -152,7 +152,7 @@ def check_updater(policy: dict, updater: pathlib.Path) -> None:
 
 
 def check_manifest_set(artifacts: pathlib.Path, version: str, policy: dict) -> None:
-    minimum = policy["updater_version"]
+    minimum = policy["minimum_updater_version"]
     for arch in ("amd64", "arm64"):
         name = f"window-release-linux-{arch}.json"
         data = read_json(artifacts / name)

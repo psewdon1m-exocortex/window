@@ -6,6 +6,7 @@
   "catalog_sha256": "413cd04e0a7c082a9d1cd3b33236230f4047338321e5f5f44230e8f356c45d65",
   "catalog_ids_sha256": "66650a766bc6f36830fe109ee47d218b973bb93f53295b35dc16a864c36d9bd7",
   "updater_version": "0.6.19",
+  "minimum_updater_version": "0.6.17",
   "window_public_key_sha256": "79cfd299d4aef42633339ea0e03ee8c5086779821367cece6f142a7fa53013e4",
   "updater_bootstrap_sha256": "727dfad54a90b10ea868ca73d4f93155a6141a931accfc060e7abbd269572822",
   "updater_install_sha256": "ca2d994a1a4e79f8ce92f56cd580ae3e8a338b5b78c67d5f8464e066bad53512",
