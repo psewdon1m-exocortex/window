@@ -1,5 +1,11 @@
 # Window
 
+Bounded read-only Linux host diagnostics and operator access.
+
+**Exocortex status** · Production core
+
+[Documentation](docs/README.md) · [Releases](https://github.com/psewdon1m-exocortex/window/releases)
+
 Window is a shared Linux host diagnostic agent managed by Servitor. The
 restricted operator TUI requires version 0.6.17 or newer. The release pins
 the compatible Servitor 0.6.19 bootstrap and installer.
@@ -29,7 +35,7 @@ separate and accepts only the paired MCP key.
    HOST` on Windows. Choose either a one-time password login as an existing
    server operator with sudo rights, or paste the printed `ssh-ed25519` public
    key into `sudo /usr/bin/updater tui -window` → Pair development PC. The password
-   method runs `sudo updater window pair` over the existing SSH port; neither
+   method runs `sudo servitor window pair` over the existing SSH port; neither
    the SSH nor sudo password is stored. Codex always uses the dedicated key
    for later read-only connections.
 
@@ -48,7 +54,7 @@ separate and accepts only the paired MCP key.
    save a bounded result under Window's test sources. The command executes as
    the original, unprivileged sudo user. Window does not run tests on an MCP
    request.
-5. Choose Revoke access now to deny new reads. Closing the Updater TUI stops
+5. Choose Revoke access now to deny new reads. Closing the Servitor TUI stops
    heartbeats. In a normal Termius SSH session, its loss also exits the TUI;
    data reads fail within 12 seconds even if Codex's separate SSH process
    remains open. If the TUI is deliberately kept alive in `tmux` or `screen`,
@@ -114,7 +120,7 @@ whether the Saturn restore guard exists. These commands do not accept arbitrary
 Docker flags, executable names, SQL or host paths. There is no general
 `sudo docker` permission for `windowops`.
 
-On an existing host, update Updater first so its installer writes the new
+On an existing host, update Servitor first so its installer writes the new
 `windowops` sudoers entry, then update Window so the diagnostic subcommand is
 present. A Window binary update alone does not change sudoers.
 
@@ -168,7 +174,7 @@ that release out of `latest` discovery. Distribute `window-bootstrap.sh` from
 that exact release URL. On a clean host it verifies
 Window's exact signed manifest, downloads the pinned Updater bootstrap if
 needed, checks the Updater-installed Window key and asks Updater to install
-the exact Window version. Normal host operations use Updater TUI.
+the exact Window version. Normal host operations use Servitor TUI.
 
 Production release qualification still needs a host rehearsal with real
 systemd, OpenSSH, Docker and a paired development PC. Workspace tests exercise

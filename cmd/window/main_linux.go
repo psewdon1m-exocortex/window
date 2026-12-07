@@ -274,11 +274,11 @@ func adminRequest(ctx context.Context, method, path string, input, result any) e
 
 func observe() error {
 	if os.Geteuid() != 0 || !term.IsTerminal(int(os.Stdin.Fd())) || !term.IsTerminal(int(os.Stdout.Fd())) {
-		return errors.New("observed shell requires an interactive root Updater TUI")
+		return errors.New("observed shell requires an interactive root Servitor TUI")
 	}
 	uid := os.Getenv("SUDO_UID")
 	if uid == "" || uid == "0" {
-		return errors.New("start Updater TUI with sudo from an unprivileged account")
+		return errors.New("start Servitor TUI with sudo from an unprivileged account")
 	}
 	operator, err := user.LookupId(uid)
 	if err != nil {

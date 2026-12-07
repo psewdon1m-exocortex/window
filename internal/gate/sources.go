@@ -29,6 +29,7 @@ var sensitive = regexp.MustCompile(`(?i)(authorization|bearer|api[_-]?key|access
 var ansiSequence = regexp.MustCompile(`\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\))`)
 
 var fixedUnits = []string{
+	"servitor.service", "servitor-backup.service",
 	"updater.service", "neptune.service", "gryphon.service", "wyvern.service", "window.service",
 	"kernel.service", "volt.service", "chronos.service", "saturn.service", "laboratory.service", "perimetr.service", "mastermind.service",
 	"exocortex-host-recovery.service", "docker.service", "nginx.service", "ssh.service", "sshd.service",

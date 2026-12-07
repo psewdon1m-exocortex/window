@@ -200,7 +200,7 @@ func (s *State) Heartbeat(id string) (Status, error) {
 
 func (s *State) Check() error {
 	if !s.Status().Open {
-		return errors.New("Window is closed; open it from the connected Updater TUI")
+		return errors.New("Window is closed; open it from the connected Servitor TUI")
 	}
 	return nil
 }
