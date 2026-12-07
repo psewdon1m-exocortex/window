@@ -13,12 +13,15 @@ if not re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", versio
     raise SystemExit("Invalid pinned Updater version")
 if not all(re.fullmatch(r"[0-9a-f]{64}", digest) for digest in (bootstrap, installer)):
     raise SystemExit("Updater asset SHA-256 values must be pinned before a Window release")
-print(version, bootstrap, installer, sep="\n")
+tag = data.get("servitor_tag", f"updater-v{version}")
+if tag not in (f"servitor-v{version}", f"updater-v{version}"):
+    raise SystemExit("Invalid pinned Servitor tag")
+print(version, bootstrap, installer, tag, sep="\n")
 PY
 )
 version="${pinned[0]}"
 mkdir -p "$output"
-base="https://github.com/psewdon1m-exocortex/servitor/releases/download/updater-v${version}"
+base="https://github.com/psewdon1m-exocortex/servitor/releases/download/${pinned[3]}"
 curl -fLSs --proto '=https' --proto-redir '=https' --retry 3 --retry-all-errors \
   --connect-timeout 10 --max-time 180 --max-filesize 1048576 \
   "$base/bootstrap.sh" -o "$output/updater-bootstrap.sh"
