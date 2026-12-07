@@ -8,7 +8,7 @@ Bounded read-only Linux host diagnostics and operator access.
 
 Window is a shared Linux host diagnostic agent managed by Servitor. The
 restricted operator TUI requires version 0.6.17 or newer. The release pins
-the compatible Servitor 0.6.19 bootstrap and installer.
+the verified Servitor bootstrap and installer in `.github/release-policy.json`.
 It has no application-service consumer edges. Codex runs only on the
 development PC and connects through the host's existing SSH port. Window
 does not listen on a TCP port and gives the SSH account no Docker socket.
