@@ -5,12 +5,12 @@
   "catalog_path": "PART_12_KNOWN_DEPLOYMENT_AND_OPERATIONS_PROBLEMS.md",
   "catalog_sha256": "413cd04e0a7c082a9d1cd3b33236230f4047338321e5f5f44230e8f356c45d65",
   "catalog_ids_sha256": "66650a766bc6f36830fe109ee47d218b973bb93f53295b35dc16a864c36d9bd7",
-  "updater_version": "0.6.27",
-  "servitor_tag": "servitor-v0.6.27",
+  "updater_version": "0.6.28",
+  "servitor_tag": "servitor-v0.6.28",
   "minimum_updater_version": "0.6.17",
   "window_public_key_sha256": "79cfd299d4aef42633339ea0e03ee8c5086779821367cece6f142a7fa53013e4",
-  "updater_bootstrap_sha256": "2409fc5a287ae5f730e711b03c7520061840f48c1c2571cc0f1d85ba1ba04c9b",
-  "updater_install_sha256": "af96131e478ee0389cea85f18f8830bc6b2a6421db2c7cdc0cd106fd5f484ed4",
+  "updater_bootstrap_sha256": "626556bc04b826f37da6ca0101d91933b28cb4c429cffed134786e6afa0a5e6c",
+  "updater_install_sha256": "194867e20e97913bcc29b37d03827d209520ee36dd0a2cf22c22d42ea2cf097e",
   "not_applicable": {
     "no_container_runtime": {
       "ids": ["BST-10", "CTR-01", "CTR-02", "CTR-03", "CTR-04", "CTR-05", "CTR-06", "CTR-07", "CTR-08", "CTR-10", "HLT-12", "PERM-02", "PERM-07", "PERM-12"],
@@ -18,11 +18,11 @@
     },
     "no_public_web": {
       "ids": ["HLT-02", "HLT-03", "HLT-05", "HLT-10", "INT-09", "INT-10", "INT-11", "INT-14", "NET-01", "NET-02", "NET-03", "NET-04", "NET-05", "NET-06", "NET-08", "NET-09", "NET-10", "NET-11", "NET-12", "NET-13", "OPS-07", "OPS-11"],
-      "reason": "Window has no web server, public origin, reverse proxy, browser UI, webhook or HTTP upload path; inspected cmd/window and the systemd unit. Its operator UI is Updater TUI."
+      "reason": "Window has no web server, public origin, reverse proxy, browser UI, webhook or HTTP upload path; inspected cmd/window and the systemd unit. Its operator UI is Servitor TUI."
     },
     "no_dashboard_metrics": {
       "ids": ["HLT-01", "HLT-04", "HLT-06", "HLT-07", "HLT-08"],
-      "reason": "Window publishes no dashboard metrics or remote storage health; its only health contract is the local daemon status checked by Updater."
+      "reason": "Window publishes no dashboard metrics or remote storage health; its only health contract is the local daemon status checked by Servitor."
     },
     "no_remote_storage": {
       "ids": ["DATA-01", "DATA-02", "DATA-03", "DATA-04", "DATA-05", "DATA-06", "DATA-07", "DATA-08", "DATA-09", "DATA-10"],
@@ -34,7 +34,7 @@
     },
     "updater_release_ownership": {
       "ids": ["OPS-08", "PERM-09", "PERM-10", "PERM-11", "PERM-13", "REL-12"],
-      "reason": "These IDs concern Updater's own signed archive, unit sandbox, transaction errors and rollback; Window publishes no Updater package. The Window release gate separately pins and checks an already published compatible Updater release."
+      "reason": "These IDs concern Servitor's own signed archive, unit sandbox, transaction errors and rollback; Window publishes no Servitor package. The Window release gate separately pins and checks an already published compatible Servitor release."
     }
   },
   "applicable": {
@@ -52,7 +52,7 @@
     },
     "operator_readiness": {
       "ids": ["HLT-09", "HLT-11", "NET-07", "OPS-01", "OPS-02", "OPS-03", "OPS-04", "OPS-06", "OPS-10"],
-      "evidence": ["DEPLOYMENT_READINESS.md runbook validation", "scripts/release-gate.py pre", "Updater Window health and repair contract tests"]
+      "evidence": ["DEPLOYMENT_READINESS.md runbook validation", "scripts/release-gate.py pre", "Servitor Window health and repair contract tests"]
     }
   }
 }

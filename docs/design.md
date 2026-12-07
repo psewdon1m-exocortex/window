@@ -1,7 +1,7 @@
 # Window v0.0.1 design and applicability
 
 Window is a single shared Linux host agent. It is installed and operated by
-Updater and has no application-service consumers. The development PC is its one
+Servitor and has no application-service consumers. The development PC is its one
 explicitly paired read-only client. Neither Codex nor a public Window listener
 runs on the production host.
 
@@ -10,36 +10,36 @@ runs on the production host.
 | Part | Applicability | Window decision |
 | --- | --- | --- |
 | [00](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_00_SYSTEM_UNIFICATION_SPECIFICATION.md) | Applicable | Separate component, explicit trust boundaries and cross-layer tests. |
-| 01 | N/A | No application web UI. The operator uses the existing Updater TUI. |
+| 01 | N/A | No application web UI. The operator uses the existing Servitor TUI. |
 | [02](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_02_OBSERVABILITY_AUDIT_AND_LOG_EXPORT.md) | Applicable | Bounded log reads, central output filtering and bounded access audit. Existing producer logs are not claimed to be secret-free. |
 | [03](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_03_BACKUP_AND_RECOVERY.md) | Applicable | Pairing identity is recovery data. Ephemeral leases and live output are deliberately not restored. |
-| [04](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_04_BOOTSTRAP_AND_DEPLOYMENT.md)–[05](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_05_CI_RELEASES_AND_LOCAL_UPDATES.md) | Applicable | Own bootstrap, signed release and verified Updater lifecycle are required before production installation. |
+| [04](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_04_BOOTSTRAP_AND_DEPLOYMENT.md)–[05](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_05_CI_RELEASES_AND_LOCAL_UPDATES.md) | Applicable | Own bootstrap, signed release and verified Servitor lifecycle are required before production installation. |
 | [06](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_06_UNIFIED_ACCEPTANCE_CHECKLIST.md)–[07](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_07_SECURITY_AND_EXPOSURE_CONTROL.md) | Applicable | Pre-push and private exposure checks; no network listener and no arbitrary command/data path. |
 | 08 | N/A | No public or indexable surface. |
-| [09](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_09_SERVICE_AGENTS_DEPLOYMENT_AND_LIFECYCLE.md)–[10](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_10_SERVICE_AGENTS_UI_AND_OPERATOR_WORKFLOWS.md) | Applicable | Shared host agent and Updater TUI operator workflow. |
+| [09](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_09_SERVICE_AGENTS_DEPLOYMENT_AND_LIFECYCLE.md)–[10](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_10_SERVICE_AGENTS_UI_AND_OPERATOR_WORKFLOWS.md) | Applicable | Shared host agent and Servitor TUI operator workflow. |
 | [11](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_11_INITIAL_MULTI_SERVICE_DEPLOYMENT.md)–[12](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_12_KNOWN_DEPLOYMENT_AND_OPERATIONS_PROBLEMS.md) | Applicable at release | Deployment acceptance and known-problem evidence must be bound to an exact candidate. |
-| [13](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_13_HOST_DEPENDENCIES_AND_EXTENSION_GUIDE.md) | Applicable | One host singleton, own signing trust and Updater dependency; zero application consumer edges initially. |
+| [13](https://github.com/psewdon1m-exocortex/general/blob/65b2f5461a4499243024f4125fb7d4db3df89ad6/PART_13_HOST_DEPENDENCIES_AND_EXTENSION_GUIDE.md) | Applicable | One host singleton, own signing trust and Servitor dependency; zero application consumer edges initially. |
 
 ## Boundary
 
-Window identity recovery is implemented by Updater's independently encrypted
+Window identity recovery is implemented by Servitor's independently encrypted
 `window` scope. It captures only the canonical public forced-command pairing,
 or an explicit empty identity. Root-confirmed restore replaces that pairing,
 verifies its fingerprint and starts Window with access closed. Leases and live
 output remain excluded. Audit/test results and SSH operator credentials are
 also excluded. The restricted `windowops` console has no recovery import or
-key-export capability. See Updater's `docs/WINDOW_RECOVERY.md` for the workflow
+key-export capability. See Servitor's `docs/WINDOW_RECOVERY.md` for the workflow
 and local qualification; no production deployment is implied.
 
 ```text
-Termius as windowops -> sudo Updater Window-only TUI -> root Updater operator socket -> Window admin socket
+Termius as windowops -> sudo Servitor Window-only TUI -> root Servitor operator socket -> Window admin socket
 Codex on paired PC -> dedicated SSH key -> forced `window mcp` -> Window reader socket
-Window -> fixed journal units / Exocortex Docker containers / test results / sanitized Updater jobs
+Window -> fixed journal units / Exocortex Docker containers / test results / sanitized Servitor jobs
 ```
 
 Initial pairing has two operator paths: paste the public key in the restricted TUI,
 or use an existing operator's password-authenticated SSH session to run the
-root Updater pairing command once. The setup helper never reads or stores that
+root Servitor pairing command once. The setup helper never reads or stores that
 password; OpenSSH and, if required, sudo prompt for it. Both paths install the
 same dedicated public key in Window. Subsequent Codex MCP reads use that key,
 and the dedicated `window` account never permits password login.
@@ -63,14 +63,14 @@ filtered and control characters are removed before MCP serialization. Unknown
 secret formats may remain; this is a documented residual risk until producers
 meet Part 02 source-redaction requirements.
 
-Updater job summaries use a typed read-only view over its local operator API.
-The Window client never receives Updater's operator socket. Live observation
+Servitor job summaries use a typed read-only view over its local operator API.
+The Window client never receives Servitor's operator socket. Live observation
 starts only from the Window section of the TUI and mirrors a newly launched
 operator shell's output. The MCP inventory exposes no input or execution tool.
 The live feed is bounded and volatile; it ends with the observed shell or grant.
 Codex sees new events only when it calls the polling tool during an active turn.
 The separate `window diagnose` operator command uses fixed Docker read plans,
-sanitized Updater job summaries and one fixed read-only PostgreSQL migration
+sanitized Servitor job summaries and one fixed read-only PostgreSQL migration
 query. It requires `windowops` via sudo, a live observed shell and an open
 grant before and after each bounded operation. It never grants Docker socket
 access to `windowops` or exposes arbitrary `docker exec` / SQL.

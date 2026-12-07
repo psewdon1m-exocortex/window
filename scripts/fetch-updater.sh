@@ -10,9 +10,9 @@ version = data.get("updater_version", "")
 bootstrap = data.get("updater_bootstrap_sha256", "")
 installer = data.get("updater_install_sha256", "")
 if not re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", version):
-    raise SystemExit("Invalid pinned Updater version")
+    raise SystemExit("Invalid pinned Servitor version")
 if not all(re.fullmatch(r"[0-9a-f]{64}", digest) for digest in (bootstrap, installer)):
-    raise SystemExit("Updater asset SHA-256 values must be pinned before a Window release")
+    raise SystemExit("Servitor asset SHA-256 values must be pinned before a Window release")
 tag = data.get("servitor_tag", f"updater-v{version}")
 if tag not in (f"servitor-v{version}", f"updater-v{version}"):
     raise SystemExit("Invalid pinned Servitor tag")
@@ -31,7 +31,7 @@ curl -fLSs --proto '=https' --proto-redir '=https' --retry 3 --retry-all-errors 
 printf '%s  %s\n' "${pinned[1]}" "$output/updater-bootstrap.sh" \
   "${pinned[2]}" "$output/updater-install.tar.gz" | sha256sum --check --status
 grep -Fxq "version=\"$version\"" "$output/updater-bootstrap.sh" || {
-  echo 'Pinned Updater bootstrap version mismatch' >&2
+  echo 'Pinned Servitor bootstrap version mismatch' >&2
   exit 1
 }
-printf 'Verified Updater %s bootstrap and install archive against pinned SHA-256.\n' "$version"
+printf 'Verified Servitor %s bootstrap and install archive against pinned SHA-256.\n' "$version"

@@ -91,7 +91,7 @@ func Run(ctx context.Context, socket string) error {
 			data, err := client.request(ctx, "POST", "/v1/logs", input)
 			return result(data, err)
 		})
-	mcp.AddTool(server, &mcp.Tool{Name: "window_updater_jobs", Description: "Read current and retained sanitized Updater job summaries. Read-only.", Annotations: annotation},
+	mcp.AddTool(server, &mcp.Tool{Name: "window_updater_jobs", Description: "Read current and retained sanitized Servitor job summaries. Read-only.", Annotations: annotation},
 		func(ctx context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, any, error) {
 			data, err := client.request(ctx, "GET", "/v1/jobs", nil)
 			return result(data, err)

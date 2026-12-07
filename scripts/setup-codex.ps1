@@ -33,7 +33,7 @@ $keyBlob = ($publicKey -split '\s+')[1]
 if (-not $PairingMethod) {
     Write-Host 'Pair this development PC with Window:'
     Write-Host '  1. Enter the server operator password once (SSH and possibly sudo)'
-    Write-Host '  2. Paste the public key into Updater TUI'
+    Write-Host '  2. Paste the public key into Servitor TUI'
     $choice = Read-Host 'Choose 1 or 2'
     switch ($choice) {
         '1' { $PairingMethod = 'Password' }
@@ -75,8 +75,8 @@ if ($codex) {
     Write-Host "Arguments: $($arguments -join ' ')"
 }
 if ($PairingMethod -eq 'Tui') {
-    Write-Host 'Paste this public key into sudo updater tui -window > Pair development PC:'
+    Write-Host 'Paste this public key into sudo /usr/bin/updater tui -window > Pair development PC:'
     Write-Output $publicKey
 } else {
-    Write-Host 'Pairing complete. Open the timed Window grant in Updater TUI when needed.'
+    Write-Host 'Pairing complete. Open the timed Window grant in Servitor TUI when needed.'
 }

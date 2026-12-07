@@ -55,7 +55,7 @@ for name in ("binary_sha256", "unit_sha256", "updater_bootstrap_sha256"):
     if not re.fullmatch(r"[a-f0-9]{64}", str(data.get(name,""))):
         raise SystemExit("Window release digest is invalid")
 if not re.fullmatch(r"\d+\.\d+\.\d+", str(data.get("minimum_updater",""))):
-    raise SystemExit("Window minimum Updater version is invalid")
+    raise SystemExit("Window minimum Servitor version is invalid")
 with tempfile.TemporaryDirectory() as directory:
     signature = pathlib.Path(directory) / "signature.bin"
     signature.write_bytes(base64.b64decode(signed.get("signature", ""), validate=True))
@@ -66,14 +66,14 @@ if [ ! -x /usr/bin/updater ]; then
   curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --connect-timeout 10 --max-time 120 --max-filesize 1048576 "$base/updater-bootstrap.sh" -o "$work/updater-bootstrap.sh"
   expected="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["updater_bootstrap_sha256"])' "$manifest")"
   actual="$(openssl dgst -sha256 "$work/updater-bootstrap.sh" | awk '{print $NF}')"
-  [ "$actual" = "$expected" ] || { echo 'Pinned Updater bootstrap digest mismatch' >&2; exit 1; }
+  [ "$actual" = "$expected" ] || { echo 'Pinned Servitor bootstrap digest mismatch' >&2; exit 1; }
   sh "$work/updater-bootstrap.sh"
 fi
 trust=/etc/exocortex/release-trust/window.pem
-[ -f "$trust" ] && [ ! -L "$trust" ] && cmp -s "$trust" "$work/window.pem" || { echo 'Updater has no matching pinned Window release key' >&2; exit 1; }
+[ -f "$trust" ] && [ ! -L "$trust" ] && cmp -s "$trust" "$work/window.pem" || { echo 'Servitor has no matching pinned Window release key' >&2; exit 1; }
 minimum="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["minimum_updater"])' "$manifest")"
-dpkg --compare-versions "$(/usr/bin/updater version)" ge "$minimum" || { echo 'Updater is too old for this Window release' >&2; exit 1; }
-/usr/bin/updater tui --help 2>&1 | grep -Eq '^[[:space:]]+-window[[:space:]]*$' || { echo 'Updater does not support the restricted Window operator TUI; upgrade Updater first' >&2; exit 1; }
+dpkg --compare-versions "$(/usr/bin/updater version)" ge "$minimum" || { echo 'Servitor is too old for this Window release' >&2; exit 1; }
+/usr/bin/updater tui --help 2>&1 | grep -Eq '^[[:space:]]+-window[[:space:]]*$' || { echo 'Servitor does not support the restricted Window operator TUI; upgrade Servitor first' >&2; exit 1; }
 id windowops >/dev/null 2>&1 || useradd --create-home --user-group --shell /bin/bash --password '!' windowops
 [ "$(getent passwd windowops | cut -d: -f6-7)" = '/home/windowops:/bin/bash' ] || { echo 'Window operator account must use /home/windowops and /bin/bash.' >&2; exit 1; }
 [ "$(id -gn windowops)" = windowops ] || { echo 'Window operator primary group must be windowops.' >&2; exit 1; }

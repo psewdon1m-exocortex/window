@@ -125,7 +125,7 @@ def check_updater(policy: dict, updater: pathlib.Path) -> None:
         ("updater-install.tar.gz", policy.get("updater_install_sha256", "")),
     ):
         if not SHA.fullmatch(pinned) or digest(updater / name) != pinned:
-            fail(f"Pinned Updater dependency does not match: {name}")
+            fail(f"Pinned Servitor dependency does not match: {name}")
     expected = policy.get("window_public_key_sha256", "")
     if not SHA.fullmatch(expected):
         fail("Window release public key fingerprint is missing")
@@ -139,16 +139,16 @@ def check_updater(policy: dict, updater: pathlib.Path) -> None:
         else:
             installer = archive.extractfile("updater/install.sh")
             if installer is None:
-                fail("Published Updater has no signed installer")
+                fail("Published Servitor has no signed installer")
             match = re.search(rb"^window_public_b64='([A-Za-z0-9+/=]+)'$", installer.read(), re.MULTILINE)
             if not match:
-                fail("Published Updater installer has no embedded Window release key")
+                fail("Published Servitor installer has no embedded Window release key")
             pinned_key = base64.b64decode(match.group(1), validate=True)
         if hashlib.sha256(pinned_key).hexdigest() != expected:
-            fail("Published Updater does not pin this Window release key")
+            fail("Published Servitor does not pin this Window release key")
     bootstrap = (updater / "updater-bootstrap.sh").read_text(encoding="utf-8")
     if f'version="{policy["updater_version"]}"' not in bootstrap:
-        fail("Published Updater bootstrap does not select its pinned exact version")
+        fail("Published Servitor bootstrap does not select its pinned exact version")
 
 
 def check_manifest_set(artifacts: pathlib.Path, version: str, policy: dict) -> None:
@@ -168,7 +168,7 @@ def check_manifest_set(artifacts: pathlib.Path, version: str, policy: dict) -> N
         }:
             fail(f"Window {arch} manifest does not describe the exact release assets")
     if digest(artifacts / "updater-bootstrap.sh") != policy["updater_bootstrap_sha256"]:
-        fail("Embedded Updater bootstrap differs from the pinned dependency")
+        fail("Embedded Servitor bootstrap differs from the pinned dependency")
     binary = artifacts / "window-linux-amd64"
     reported = subprocess.check_output([str(binary), "version"], text=True).strip()
     if reported != version:
@@ -205,7 +205,7 @@ def check_assets(artifacts: pathlib.Path, version: str, policy: dict, candidate_
         if not (artifacts / name).is_file() or (artifacts / name).stat().st_size == 0:
             fail(f"Required Window release asset is missing or empty: {name}")
     if digest(artifacts / "window.pem") != policy["window_public_key_sha256"]:
-        fail("Release signer differs from the key pinned by Updater")
+        fail("Release signer differs from the key pinned by Servitor")
     check_manifest_set(artifacts, version, policy)
     for arch in ("amd64", "arm64"):
         check_signature(artifacts, artifacts / f"window-release-linux-{arch}.json")
@@ -260,7 +260,7 @@ def main() -> None:
     version = check_identity(args.tag, args.revision, args.main_revision or args.revision)
     if args.phase == "pre":
         if not args.updater_dir or not args.artifacts or not args.report:
-            fail("Pre-signing gate needs pinned Updater assets, candidate and output report")
+            fail("Pre-signing gate needs pinned Servitor assets, candidate and output report")
         check_updater(policy, args.updater_dir)
         check_manifest_set(args.artifacts, version, policy)
         report = {

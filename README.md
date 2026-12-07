@@ -28,14 +28,17 @@ For key login, put the operator's public key in
 `/home/windowops/.ssh/authorized_keys` with `windowops` ownership and mode
 `0600` (directory mode `0700`). Log in through Termius as `windowops` and run
 `sudo /usr/bin/updater tui -window`. The technical `window` account remains
-separate and accepts only the paired MCP key.
+separate and accepts only the paired MCP key. The restricted account uses
+the compatibility executable allowed by its installed sudoers rule.
+Root administrators use the canonical Servitor CLI.
 
 1. On the development PC, verify the production SSH host-key fingerprint out
    of band and add it to `known_hosts`. Run `scripts/setup-codex.ps1 -HostName
    HOST` on Windows. Choose either a one-time password login as an existing
    server operator with sudo rights, or paste the printed `ssh-ed25519` public
    key into `sudo /usr/bin/updater tui -window` → Pair development PC. The password
-   method runs `sudo servitor window pair` over the existing SSH port; neither
+   method invokes Servitor through the permitted compatibility command over
+the existing SSH port. Neither
    the SSH nor sudo password is stored. Codex always uses the dedicated key
    for later read-only connections.
 
@@ -49,7 +52,7 @@ separate and accepts only the paired MCP key.
 3. Choose Start observed operator shell to mirror echoed commands and output.
    The agent polls `window_live_events` during an active Codex turn; it cannot
    type into the shell. Exit the shell to stop the live feed. In that shell,
-   use the bounded diagnostic commands below for Updater and Docker state.
+   use the bounded diagnostic commands below for Servitor and Docker state.
 4. Run `sudo window capture-test smoke -- COMMAND [ARG...]` from that shell to
    save a bounded result under Window's test sources. The command executes as
    the original, unprivileged sudo user. Window does not run tests on an MCP
@@ -65,7 +68,7 @@ connection. The SSH host key trusted by Termius is not automatically trusted
 by the development PC's OpenSSH client. Window access starts closed after
 daemon restart and after each new TUI session until explicitly opened.
 
-If **Check for releases** reports Kernel HTTP 403, verify that Updater's host
+If **Check for releases** reports Kernel HTTP 403, verify that Servitor's host
 machine principal in Kernel is allowed to resolve `repositories.window.url`.
 The saved Window repository in TUI is a fallback for an unavailable Kernel;
 an explicit authorization denial requires correcting the Kernel principal.
@@ -76,7 +79,7 @@ an explicit authorization denial requires correcting the Kernel principal.
 the `vault-prod` API, worker, web, PostgreSQL and migration containers, and up
 to 20 retained test results. `window_logs`
 reads one bounded source. `window_updater_jobs` reads the existing sanitized
-Updater operator summary. `window_live_events` reads up to 100 buffered events
+Servitor operator summary. `window_live_events` reads up to 100 buffered events
 per call. `window_storage` reports root filesystem space, the current syslog
 file size, and a cached Docker `system df` summary. The first request may say
 `pending` while Docker computes usage; ask again later. The summary refreshes
@@ -109,7 +112,7 @@ sudo /usr/local/bin/window diagnose inspect vault-prod-api-1 vault-prod-worker-1
 sudo /usr/local/bin/window diagnose migrations
 ```
 
-`jobs` reads up to 100 sanitized Updater summaries and optionally filters by
+`jobs` reads up to 100 sanitized Servitor summaries and optionally filters by
 head/component. `containers` lists the name and status of permitted containers;
 the optional selector is `exocortex` or `vault-prod`. `logs` reads up to 200
 timestamped lines from the last 24 hours. `inspect` shows only container name,
@@ -133,21 +136,21 @@ targets, lints the pinned Part 12 catalog, checks all seven pre-push areas and
 tests the Windows Codex pairing flow. It does not receive release signing keys
 or publish artifacts. An exact `window-vVERSION` tag starts the separate
 release workflow only after the same CI passes. That workflow checks the
-published Updater dependency, builds a candidate, completes the Part 12 gate,
+published Servitor dependency, builds a candidate, completes the Part 12 gate,
 signs inside the restricted `release` environment, compares the signed build
 against the candidate, and anonymously downloads every published asset before
 attaching the final evidence report. See [deployment readiness](DEPLOYMENT_READINESS.md)
 for the separate production-host rehearsal.
 
 Window uses its own RSA-PSS release key, `window-vVERSION` tags and signed
-`window-release-linux-{amd64,arm64}.json` manifests. Updater pins the Window
+`window-release-linux-{amd64,arm64}.json` manifests. Servitor pins the Window
 public key in its own signed installer, then verifies the exact manifest,
-asset digests, minimum Updater version and running Window health before
+asset digests, minimum Servitor version and running Window health before
 accepting installation or update. Failed activation restores the previous
 binary and unit. If an update is interrupted, TUI Repair restores the prior
 version from `.previous`. Pairing survives a successful update; a grant does not.
 
-For host loss, Updater's full root TUI supports an independent `Window recovery`
+For host loss, Servitor's full root TUI supports an independent `Window recovery`
 pipeline in Saturn. Its encrypted archive restores only the public PC pairing,
 including an explicitly unpaired snapshot, and verifies that Window access is
 closed. Export the independent recovery key off-host. The restricted
@@ -155,10 +158,10 @@ closed. Export the independent recovery key off-host. The restricted
 active grants, live output and SSH operator credentials are excluded. Trusted
 installation precedes restore; re-open diagnostic access manually after
 reviewing the restored pairing. This extension is locally qualified and needs
-an Updater release containing the new scope before production use.
+an Servitor release containing the new scope before production use.
 
 For a local rehearsal, supply a protected RSA key outside the repository and
-the exact, previously published Updater bootstrap. The release workflow uses
+the exact, previously published Servitor bootstrap. The release workflow uses
 the same builder with its protected GitHub environment key:
 
 ```sh
@@ -169,14 +172,15 @@ GITHUB_REPOSITORY=OWNER/window \
 bash scripts/build-release.sh 0.0.1 release-artifacts
 ```
 
-The workflow publishes all generated assets under the immutable tag and keeps
-that release out of `latest` discovery. Distribute `window-bootstrap.sh` from
+The workflow publishes all generated assets under the immutable tag.
+Release acceptance verifies the public assets before promotion to latest.
+Distribute `window-bootstrap.sh` from
 that exact release URL. On a clean host it verifies
-Window's exact signed manifest, downloads the pinned Updater bootstrap if
-needed, checks the Updater-installed Window key and asks Updater to install
+Window's exact signed manifest, downloads the pinned Servitor bootstrap if
+needed, checks the Servitor-installed Window key and asks Servitor to install
 the exact Window version. Normal host operations use Servitor TUI.
 
 Production release qualification still needs a host rehearsal with real
 systemd, OpenSSH, Docker and a paired development PC. Workspace tests exercise
 the grant and peer boundaries, source restrictions, MCP client, release
-signatures and Updater integration without changing the production host.
+signatures and Servitor integration without changing the production host.
