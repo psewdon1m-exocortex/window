@@ -5,12 +5,12 @@
   "catalog_path": "PART_12_KNOWN_DEPLOYMENT_AND_OPERATIONS_PROBLEMS.md",
   "catalog_sha256": "413cd04e0a7c082a9d1cd3b33236230f4047338321e5f5f44230e8f356c45d65",
   "catalog_ids_sha256": "66650a766bc6f36830fe109ee47d218b973bb93f53295b35dc16a864c36d9bd7",
-  "updater_version": "0.6.29",
-  "servitor_tag": "servitor-v0.6.29",
+  "updater_version": "0.6.30",
+  "servitor_tag": "servitor-v0.6.30",
   "minimum_updater_version": "0.6.17",
   "window_public_key_sha256": "79cfd299d4aef42633339ea0e03ee8c5086779821367cece6f142a7fa53013e4",
-  "updater_bootstrap_sha256": "b453d991b37a434134090effc75ecca9a7c7cfac213fd03b2bb20bde936cc509",
-  "updater_install_sha256": "2d3adefc16088ca982dd19e9c94825736dbd6c9e096619bd4c30d3cbba8be765",
+  "updater_bootstrap_sha256": "bf54b514484d5f41692dc54ba96b9b52a5eb9adca5dfd90d1041d5e7ffb1b62a",
+  "updater_install_sha256": "b3f34c02faa6e2a0cf0860ef3ff4094b0fefa10e9019d8a9605b36b7d4e48da1",
   "not_applicable": {
     "no_container_runtime": {
       "ids": ["BST-10", "CTR-01", "CTR-02", "CTR-03", "CTR-04", "CTR-05", "CTR-06", "CTR-07", "CTR-08", "CTR-10", "HLT-12", "PERM-02", "PERM-07", "PERM-12"],
