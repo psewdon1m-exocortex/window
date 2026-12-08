@@ -232,7 +232,7 @@ func diagnosticJobs(ctx context.Context, service string) ([]byte, error) {
 	}
 	defer response.Body.Close()
 	if response.StatusCode != 200 {
-		return nil, fmt.Errorf("Updater returned HTTP %d", response.StatusCode)
+		return nil, fmt.Errorf("Servitor returned HTTP %d", response.StatusCode)
 	}
 	var view struct {
 		Jobs []gate.Job `json:"jobs"`

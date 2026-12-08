@@ -321,7 +321,7 @@ func (s *Server) ClientHandler() http.Handler {
 		}
 		jobs, err := s.jobs(r.Context())
 		if err != nil {
-			failure(w, 503, "Updater jobs unavailable")
+			failure(w, 503, "Servitor jobs unavailable")
 			return
 		}
 		for i := range jobs {
@@ -392,7 +392,7 @@ func (s *Server) jobs(ctx context.Context) ([]Job, error) {
 	}
 	defer response.Body.Close()
 	if response.StatusCode != 200 {
-		return nil, fmt.Errorf("Updater returned %d", response.StatusCode)
+		return nil, fmt.Errorf("Servitor returned %d", response.StatusCode)
 	}
 	var view struct {
 		Jobs []Job `json:"jobs"`
